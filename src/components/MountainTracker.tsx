@@ -1,7 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { MountainSnow } from 'lucide-react';
+import peakIcon from '@/app/icon.png';
 
 interface MountainTrackerProps {
   total: number;
@@ -28,6 +30,31 @@ export default function MountainTracker({ total, goal }: MountainTrackerProps) {
         <div className="absolute top-2 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold whitespace-nowrap text-slate-600 shadow dark:bg-slate-900/80 dark:text-slate-200">
           🚩 1,000 Milestone
         </div>
+
+        {percent >= 100 && (
+          <motion.div
+            initial={{ scale: 0, opacity: 0, rotate: -12 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+            className="absolute top-2 right-2 z-10"
+          >
+            <motion.div
+              animate={{
+                boxShadow: ['0 0 0 0 rgba(251,191,36,0.6)', '0 0 0 8px rgba(251,191,36,0)'],
+              }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+              className="rounded-xl ring-2 ring-amber-300"
+            >
+              <Image
+                src={peakIcon}
+                alt="Summit reached"
+                width={40}
+                height={40}
+                className="rounded-xl shadow-lg"
+              />
+            </motion.div>
+          </motion.div>
+        )}
 
         <div
           className="absolute bottom-0 left-1/2 h-[85%] w-[92%] -translate-x-1/2 bg-gradient-to-t from-slate-500 via-emerald-600 to-slate-200 dark:from-slate-900 dark:via-emerald-800 dark:to-slate-400"
